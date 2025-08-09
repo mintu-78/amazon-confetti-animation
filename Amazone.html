@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amazon Celebration</title>
+  <link rel="stylesheet" href="Amazon.css" />
+</head>
+<body>
+  <div class="container">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon Logo" class="logo" />
+    <canvas id="confetti-canvas"></canvas>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    const canvas = document.getElementById('confetti-canvas');
+    const myConfetti = confetti.create(canvas, { resize: true });
+
+    // Fire confetti multiple times
+    for (let i = 0; i < 100; i++) {
+      setTimeout(() => {
+        myConfetti({
+          particleCount: 80,
+          spread: 160,
+          origin: { y: 0.6 }
+        });
+      }, i * 300);
+    }
+  </script>
+</body>
+</html>
